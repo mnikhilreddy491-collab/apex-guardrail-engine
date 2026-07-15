@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis_guardrail_engine"
+version = "1.0.0"
+description = "Aegis Guardrail & Compliance Graph Kernel"
+readme = "README.md"
+authors = [
+    { name = "M Nikhil Reddy", email = "mnikhilreddy491-collab@users.noreply.github.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1.7",
+    "colorama>=0.4.6"
+]
+
+[project.scripts]
+aegis = "aegis_guardrail_engine.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --tb=short"
+testpaths = ["tests"]
+pythonpath = ["src"]
