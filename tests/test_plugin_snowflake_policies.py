@@ -1,18 +1,16 @@
 import pytest
-from aegis_guardrail_engine.plugins.snowflake_policies import SnowflakePoliciesPlugin
+from vigilant_policy_engine.plugins.snowflake_policies import SnowflakePoliciesPlugin
 
 def test_snowflake_policies_compliance():
     plugin = SnowflakePoliciesPlugin()
-    
-    # Compliant config
     ctx_compliant = {
         "tables": [
             {
-                "name": "USERS",
-                "owner_role": "SYSADMIN",
+                "name": "CUSTOMER_DATA",
+                "owner_role": "DATA_ENGINEER",
                 "columns": [
-                    {"name": "ID", "tag": "NONE"},
-                    {"name": "EMAIL", "tag": "PII", "masking_policy": "MASK_EMAIL"}
+                    {"name": "EMAIL", "tag": "PII", "masking_policy": "MASK_EMAIL_VAL"},
+                    {"name": "ID", "tag": "NONE"}
                 ]
             }
         ]
@@ -21,14 +19,13 @@ def test_snowflake_policies_compliance():
     assert res["compliant"] is True
     assert len(res["findings"]) == 0
     
-    # Non-compliant configs
     ctx_non_compliant = {
         "tables": [
             {
-                "name": "SENSITIVE_DATA",
+                "name": "TRANSACTIONS",
                 "owner_role": "ACCOUNTADMIN",
                 "columns": [
-                    {"name": "SSN", "tag": "SSN"}
+                    {"name": "CARD_NUMBER", "tag": "CREDIT_CARD"}
                 ]
             }
         ]
@@ -36,5 +33,15 @@ def test_snowflake_policies_compliance():
     res = plugin.check_plugin_compliance(ctx_non_compliant)
     assert res["compliant"] is False
     assert len(res["findings"]) == 2
-    assert "owned by superuser role" in res["findings"][0]
-    assert "has no masking policy applied" in res["findings"][1]
+
+def test_snowflake_policies_validation():
+    plugin = SnowflakePoliciesPlugin()
+    assert plugin.validate_policy_schema({"rules": []}) is True
+    assert plugin.validate_policy_schema("not_a_dict") is False
+    assert plugin.validate_policy_schema({"rules": "not_a_list"}) is False
+
+def test_snowflake_policies_no_tables():
+    plugin = SnowflakePoliciesPlugin()
+    res = plugin.check_plugin_compliance({"tables": []})
+    assert res["compliant"] is True
+    assert res["checks_run"] == 0

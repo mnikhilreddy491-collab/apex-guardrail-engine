@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for Policy resource segment matcher
 import pytest
-from aegis_guardrail_engine.core.matcher import (
+from vigilant_policy_engine.core.matcher import (
     split_pattern_by_dot, get_segment_info, match_pattern, compute_specificity
 )
 

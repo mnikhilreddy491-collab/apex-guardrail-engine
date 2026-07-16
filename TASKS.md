@@ -1,115 +1,115 @@
-# 20 Performable SWE-bench Developer Tasks in Aegis Guardrail Engine
+# 20 Performable SWE-bench/Silver Tasks in Vigilant Policy Engine
 
-This document contains 20 distinct coding, debugging, and audit rule tasks that can be performed in this repository. These tasks cover core linearization logic, CLI features, template parsing extensions, and specific compliance plugins.
+This repository supports 20 distinct SWE-bench style programming, debugging, and policy auditing tasks across core engines, CLI parameters, and compliance plugins.
 
 ---
 
 ### Core Engine Tasks
 
-#### Task 1: Weighted Method Resolution Order (MRO) Merge Strategy
-- **Module**: `src/aegis_guardrail_engine/core/linearizer.py`
-- **Description**: Add support for weight-based tie-breakers in C3 linearization where policies can declare a `"weight"` property, preferring heavier weights over lexicographical order.
+#### Task 1: Weighted Tie-Breaker policy prioritization
+- **Module**: `src/vigilant_policy_engine/core/linearizer.py`
+- **Description**: Extend custom C3 MRO merge sorting logic to prioritize candidate nodes based on a dynamic `weight` property in policy JSON definitions.
 - **Verification**: `tests/test_linearizer.py`
 
-#### Task 2: LRU Caching for Template AST Nodes
-- **Module**: `src/aegis_guardrail_engine/core/template.py`
-- **Description**: Implement a thread-safe custom LRU cache for template rendering, allowing users to configure cache TTL dynamically via context.
+#### Task 2: LRU cache sizing control
+- **Module**: `src/vigilant_policy_engine/core/template.py`
+- **Description**: Expose parameters to configure the maximum size of template AST parsing LRU cache via environmental variables (`VIGILANT_AST_CACHE_SIZE`).
 - **Verification**: `tests/test_template.py`
 
-#### Task 3: Template Filter for Regex Matching and Replacement
-- **Module**: `src/aegis_guardrail_engine/core/template.py`
-- **Description**: Introduce a `regex_replace(pattern, replacement)` template filter to execute sub-string replacements during interpolation.
+#### Task 3: Regex replace template filter validation
+- **Module**: `src/vigilant_policy_engine/core/template.py`
+- **Description**: Enforce restriction on maximum length of regex match/replacement strings to prevent catastrophic backtracking.
 - **Verification**: `tests/test_template.py`
 
-#### Task 4: Cytoscape.js Format Color Styling
-- **Module**: `src/aegis_guardrail_engine/core/visualizer.py`
-- **Description**: Extend Cytoscape.js JSON output to attach color nodes based on policy depth or rule count in the inheritance tree.
+#### Task 4: Cytoscape node visual styling exports
+- **Module**: `src/vigilant_policy_engine/core/visualizer.py`
+- **Description**: Add visual coloring nodes features in Cytoscape JSON output based on policy inherit depth level.
 - **Verification**: `tests/test_visualizer.py`
 
-#### Task 5: Dynamic Secret Decryption Hook
-- **Module**: `src/aegis_guardrail_engine/core/reconciler.py`
-- **Description**: Enable the reconciler to accept a custom decryption callback to unseal secrets on-the-fly rather than relying only on the secure vault wrapper.
+#### Task 5: Parent loop tracker execution
+- **Module**: `src/vigilant_policy_engine/core/template.py`
+- **Description**: Extend `loop.parent` to track indexing scopes in deep multi-nested loops (3+ levels).
+- **Verification**: `tests/test_template.py`
+
+#### Task 6: Secret seal decryption hooks
+- **Module**: `src/vigilant_policy_engine/core/reconciler.py`
+- **Description**: Integrate dynamic decryption hooks during secret loading to handle custom kms/vault values.
 - **Verification**: `tests/test_reconciler.py`
 
 ---
 
-### CLI Tasks
+### CLI & Integrations
 
-#### Task 6: CLI Compliance Remediation Auto-Fix Flag
-- **Module**: `src/aegis_guardrail_engine/cli.py`
-- **Description**: Add a `--fix` option to `audit` command that writes suggested remediations directly to the target configuration files.
+#### Task 7: Schema auto-fix parameters
+- **Module**: `src/vigilant_policy_engine/cli.py`
+- **Description**: Support `--fix` flag on the CLI audit command to auto-generate remediated files.
 - **Verification**: `tests/test_cli.py`
 
-#### Task 7: JSON Schema Export Command
-- **Module**: `src/aegis_guardrail_engine/cli.py`
-- **Description**: Implement an `export-schema` subcommand that prints the formal JSON schema of Aegis policies to stdout.
+#### Task 8: Export policy validation JSON schemas
+- **Module**: `src/vigilant_policy_engine/cli.py`
+- **Description**: Add the `export-schema` CLI command to print formal JSON schema models.
 - **Verification**: `tests/test_cli.py`
 
 ---
 
-### Compliance Plugin Tasks
+### Security Auditing Plugins
 
-#### Task 8: AWS IAM - Enforce MFA for Administrative Actions
-- **Module**: `src/aegis_guardrail_engine/plugins/aws_iam.py`
-- **Description**: Flag administrative actions like `iam:CreateAccessKey` when no condition block checking `aws:MultiFactorAuthPresent == true` is defined.
+#### Task 9: AWS IAM MFA enforcement audit
+- **Module**: `src/vigilant_policy_engine/plugins/aws_iam.py`
+- **Description**: Flag admin actions when no MFA check condition is present.
 - **Verification**: `tests/test_plugin_aws_iam.py`
 
-#### Task 9: GCP IAM - Service Account Key Expiry
-- **Module**: `src/aegis_guardrail_engine/plugins/gcp_iam.py`
-- **Description**: Audit service account configurations to verify key rotation limit does not exceed 90 days.
+#### Task 10: GCP Service Account key rotation check
+- **Module**: `src/vigilant_policy_engine/plugins/gcp_iam.py`
+- **Description**: Enforce GCP key rotation limits check (maximum 90 days).
 - **Verification**: `tests/test_plugin_gcp_iam.py`
 
-#### Task 10: Azure RBAC - Subscription-Level Wildcards
-- **Module**: `src/aegis_guardrail_engine/plugins/azure_rbac.py`
-- **Description**: Scan role definitions to reject wildcard actions (`*`) assigned at subscription level scope.
+#### Task 11: Azure RBAC broad wildcard allocations
+- **Module**: `src/vigilant_policy_engine/plugins/azure_rbac.py`
+- **Description**: Flag subscription-level broad wildcard assignments.
 - **Verification**: `tests/test_plugin_azure_rbac.py`
 
-#### Task 11: Kubernetes RBAC - Privileged HostPath Volume Mounts
-- **Module**: `src/aegis_guardrail_engine/plugins/k8s_rbac.py`
-- **Description**: Flag cluster roles or bindings allowing write access to pods mounting the host filesystem (`hostPath`).
+#### Task 12: Kubernetes RBAC HostPath escapes
+- **Module**: `src/vigilant_policy_engine/plugins/k8s_rbac.py`
+- **Description**: Flag cluster roles granting pod creation access with HostPath mounts.
 - **Verification**: `tests/test_plugin_k8s_rbac.py`
 
-#### Task 12: GitHub Actions - Untrusted external forks checkout
-- **Module**: `src/aegis_guardrail_engine/plugins/github_actions.py`
-- **Description**: Flag checkout steps in workflows triggered by `pull_request_target` that do not verify fork commits.
+#### Task 13: GitHub actions checkout commit validation
+- **Module**: `src/vigilant_policy_engine/plugins/github_actions.py`
+- **Description**: Audit workflow files checking out untrusted code on `pull_request_target`.
 - **Verification**: `tests/test_plugin_github_actions.py`
 
-#### Task 13: Nginx Ingress - Reject TLS protocols under 1.2
-- **Module**: `src/aegis_guardrail_engine/plugins/nginx_ingress.py`
-- **Description**: Raise high severity alerts if server annotations list TLSv1.0 or TLSv1.1 protocols.
+#### Task 14: Nginx Ingress TLS v1.2 enforcement
+- **Module**: `src/vigilant_policy_engine/plugins/nginx_ingress.py`
+- **Description**: Reject server definitions using SSL protocols below TLSv1.2.
 - **Verification**: `tests/test_plugin_nginx_ingress.py`
 
-#### Task 14: Okta Auth - Require Network Zone for Authentication
-- **Module**: `src/aegis_guardrail_engine/plugins/okta_auth.py`
-- **Description**: Flag policies where `session_max_lifetime_hours` is greater than 12 and `network_zone_required` is false.
+#### Task 15: Okta network security zones
+- **Module**: `src/vigilant_policy_engine/plugins/okta_auth.py`
+- **Description**: Audit Okta policies enforcing network zone bounds verification.
 - **Verification**: `tests/test_plugin_okta_auth.py`
 
-#### Task 15: PostgreSQL DB - Revoke Default Public Schema Create Grants
-- **Module**: `src/aegis_guardrail_engine/plugins/postgres_db.py`
-- **Description**: Audit database permissions to flag standard users with CREATE privilege on the `public` schema.
+#### Task 16: PostgreSQL default permissions audit
+- **Module**: `src/vigilant_policy_engine/plugins/postgres_db.py`
+- **Description**: Verify and flag public schema CREATE permissions.
 - **Verification**: `tests/test_plugin_postgres_db.py`
 
-#### Task 16: Slack Notify - Public Channel Secrets Leak Prevention
-- **Module**: `src/aegis_guardrail_engine/plugins/slack_notify.py`
-- **Description**: Scan channel config bindings to flag routing of high-severity alerts to general public channels.
+#### Task 17: Slack secrets leak detection channels
+- **Module**: `src/vigilant_policy_engine/plugins/slack_notify.py`
+- **Description**: Audit channels to block sensitive security notifications routing to public scopes.
 - **Verification**: `tests/test_plugin_slack_notify.py`
 
-#### Task 17: HashiCorp Vault - Token Max TTL Limits
-- **Module**: `src/aegis_guardrail_engine/plugins/vault_secrets.py`
-- **Description**: Flag token policies defining default or maximum client token TTL greater than 24 hours.
+#### Task 18: HashiCorp Vault TTL limits
+- **Module**: `src/vigilant_policy_engine/plugins/vault_secrets.py`
+- **Description**: Validate client token TTL lifetimes (max 24 hours).
 - **Verification**: `tests/test_plugin_vault_secrets.py`
 
-#### Task 18: Cloudflare WAF - Enforce Authenticated Origin Pulls
-- **Module**: `src/aegis_guardrail_engine/plugins/cloudflare_waf.py`
-- **Description**: Verify zones to ensure certificate-based origin pulls are enforced.
-- **Verification**: `tests/test_plugin_cloudflare_waf.py`
-
-#### Task 19: Docker Security - Block socket mount to container
-- **Module**: `src/aegis_guardrail_engine/plugins/docker_security.py`
-- **Description**: Block containers mapping `/var/run/docker.sock` to prevent docker-in-docker privilege escalation.
-- **Verification**: `tests/test_plugin_docker_security.py`
-
-#### Task 20: Snowflake policies - ACCOUNTADMIN Role Restrictions
-- **Module**: `src/aegis_guardrail_engine/plugins/snowflake_policies.py`
-- **Description**: Flag analytic tables where columns containing dynamic tags lack query-masking functions.
+#### Task 19: Snowflake data columns query masking
+- **Module**: `src/vigilant_policy_engine/plugins/snowflake_policies.py`
+- **Description**: Scan tables to check if columns containing dynamic data tags lack masking policies.
 - **Verification**: `tests/test_plugin_snowflake_policies.py`
+
+#### Task 20: GitHub actions self-hosted runners isolation
+- **Module**: `src/vigilant_policy_engine/plugins/github_actions_runners.py`
+- **Description**: Detect and flag self-hosted runner definitions configured with privileged access mode.
+- **Verification**: `tests/test_plugin_github_actions_runners.py`

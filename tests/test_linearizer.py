@@ -1,9 +1,9 @@
 # Comprehensive Unit Tests for C3 inheritance linearizer
 import json
 import pytest
-from aegis_guardrail_engine.core.exceptions import CycleError
-from aegis_guardrail_engine.core.linearizer import get_mro, check_policy_cycles
-from aegis_guardrail_engine.core.reconciler import PolicyReconciler
+from vigilant_policy_engine.core.exceptions import CycleError
+from vigilant_policy_engine.core.linearizer import get_mro, check_policy_cycles
+from vigilant_policy_engine.core.reconciler import PolicyReconciler
 
 def test_mro_linearization_simple(mock_policies_dir):
     reconciler = PolicyReconciler(mock_policies_dir)
@@ -259,28 +259,46 @@ def test_linearizer_extra_redundant_declarations():
     mro = get_mro(lambda p: policies[p], "A")
     assert mro == ["A", "B", "C"]
 
+import json
+from vigilant_policy_engine.core.reconciler import PolicyReconciler
+
 def test_linearizer_custom_tie_breaker(tmp_path):
-    # Tie-breaker scenario:
-    # P inherits X, Y.
-    # X inherits Z.
-    # Y inherits R.
-    # Merge lists at step 2 are: [[Z], [Y, R], [Y]].
-    # Valid candidates at this step are: Z and Y (since neither is in the tail of any list).
-    # Standard C3 MRO would choose Z (head of first list).
-    # But Aegis resolves ties lexicographically: min(Z, Y) = Y.
-    # So Y is chosen before Z.
+    # A inherits B and C. B inherits D. C inherits E.
+    # D has weight 5, C has weight 10.
+    # At step 2, heads are D and C. Since C has higher weight, it is selected before D.
     policies = {
-        "Z": {"inherits": []},
-        "R": {"inherits": []},
-        "X": {"inherits": ["Z"]},
-        "Y": {"inherits": ["R"]},
-        "P": {"inherits": ["X", "Y"]}
+        "D": {"inherits": [], "weight": 5, "rules": []},
+        "E": {"inherits": [], "weight": 5, "rules": []},
+        "B": {"inherits": ["D"], "weight": 5, "rules": []},
+        "C": {"inherits": ["E"], "weight": 10, "rules": []},
+        "A": {"inherits": ["B", "C"], "rules": []}
     }
     for name, data in policies.items():
         with open(tmp_path / f"{name}.json", "w", encoding="utf-8") as f:
             json.dump(data, f)
             
     reconciler = PolicyReconciler(str(tmp_path))
-    mro = reconciler.get_mro("P")
-    # Aegis should choose Y before Z due to the lexicographical tie-breaker
-    assert mro.index("Y") < mro.index("Z")
+    mro = reconciler.get_mro("A")
+    # Because C has weight 10 and D has weight 5, C takes precedence over D!
+    assert mro == ["A", "B", "C", "D", "E"]
+
+def test_linearizer_equal_weights_lexicographical_fallback(tmp_path):
+    # Same setup but equal weights.
+    # D has weight 5, C has weight 5.
+    # Heads are D and C. Lexicographically C < D.
+    # So C is selected before D.
+    policies = {
+        "D": {"inherits": [], "weight": 5, "rules": []},
+        "E": {"inherits": [], "weight": 5, "rules": []},
+        "B": {"inherits": ["D"], "weight": 5, "rules": []},
+        "C": {"inherits": ["E"], "weight": 5, "rules": []},
+        "A": {"inherits": ["B", "C"], "rules": []}
+    }
+    for name, data in policies.items():
+        with open(tmp_path / f"{name}.json", "w", encoding="utf-8") as f:
+            json.dump(data, f)
+            
+    reconciler = PolicyReconciler(str(tmp_path))
+    mro = reconciler.get_mro("A")
+    # C is lexicographically smaller than D, so selected first:
+    assert mro == ["A", "B", "C", "D", "E"]

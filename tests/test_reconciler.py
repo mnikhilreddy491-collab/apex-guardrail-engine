@@ -1,8 +1,8 @@
 # Comprehensive Unit Tests for reconciler core engine
 import json
 import pytest
-from aegis_guardrail_engine.core.exceptions import ResolutionError, SecretCycleError, DepthError, PolicyError
-from aegis_guardrail_engine.core.reconciler import PolicyReconciler
+from vigilant_policy_engine.core.exceptions import ResolutionError, SecretCycleError, DepthError, PolicyError
+from vigilant_policy_engine.core.reconciler import PolicyReconciler
 
 def test_load_policy_not_found(mock_policies_dir):
     reconciler = PolicyReconciler(mock_policies_dir)

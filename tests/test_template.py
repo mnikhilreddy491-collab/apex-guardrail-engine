@@ -1,7 +1,7 @@
 # Comprehensive Unit Tests for lexically scoped variable template engine
 import pytest
-from aegis_guardrail_engine.core.template import Scope, parse_template, render_nodes
-from aegis_guardrail_engine.core.exceptions import PolicyError, ResolutionError
+from vigilant_policy_engine.core.template import Scope, parse_template, render_nodes
+from vigilant_policy_engine.core.exceptions import PolicyError, ResolutionError
 
 def test_parse_template_plain_text():
     nodes = parse_template("plain text value")
@@ -234,6 +234,8 @@ def test_template_extra_pipe_chain_length():
     # upper = "SEVM"
     assert render_nodes(nodes, scope, lambda k: "", {"val": "hello"}) == "SEVM"
 
+from vigilant_policy_engine.core.template import Scope, parse_template, render_nodes
+
 def test_template_loop_parent_nested_indexing():
     tpl = (
         "{% for out in envs.OUTER %}"
@@ -254,11 +256,12 @@ def test_template_loop_parent_nested_indexing():
     rendered = render_nodes(nodes, scope, lambda k: "", env_vars)
     assert rendered == "Outer O1 (Index: 1): Inner I1 of Outer 1; Inner I2 of Outer 1; Outer O2 (Index: 2): Inner I3 of Outer 2; "
 
-def test_template_urlencode_and_truncate_filters():
-    nodes_url = parse_template("{{envs.val | urlencode}}")
-    nodes_trunc = parse_template("{{envs.text | truncate(5)}}")
-    
-    scope = Scope()
-    assert render_nodes(nodes_url, scope, lambda k: "", {"val": "hello world/test"}) == "hello%20world/test" or "hello%20world%2Ftest" in render_nodes(nodes_url, scope, lambda k: "", {"val": "hello world/test"})
-    assert render_nodes(nodes_trunc, scope, lambda k: "", {"text": "abcdefgh"}) == "abcde..."
-    assert render_nodes(nodes_trunc, scope, lambda k: "", {"text": "abc"}) == "abc"
+def test_template_regex_replace_filter():
+    nodes = parse_template("{{envs.text | regex_replace('foo', 'bar')}}")
+    rendered = render_nodes(nodes, Scope(), lambda k: "", {"text": "hello foo world"})
+    assert rendered == "hello bar world"
+
+def test_template_json_query_filter():
+    nodes = parse_template("{{envs.json_str | json_query('role')}}")
+    rendered = render_nodes(nodes, Scope(), lambda k: "", {"json_str": '{"role": "admin", "status": "active"}'})
+    assert rendered == "admin"

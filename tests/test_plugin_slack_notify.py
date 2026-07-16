@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for Slack webhook configuration plugin
 import pytest
-from aegis_guardrail_engine.plugins.slack_notify import SlackNotifyPolicyPlugin
+from vigilant_policy_engine.plugins.slack_notify import SlackNotifyPolicyPlugin
 
 def test_slack_notify_properties():
     plugin = SlackNotifyPolicyPlugin()

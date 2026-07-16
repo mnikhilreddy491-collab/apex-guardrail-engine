@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for GraphVisualizer formats
 import pytest
-from aegis_guardrail_engine.core.visualizer import GraphVisualizer
+from vigilant_policy_engine.core.visualizer import GraphVisualizer
 
 def test_format_mro_ascii_success():
     def mock_mro(pid):
@@ -30,7 +30,7 @@ def test_export_dot_format():
     viz = GraphVisualizer(lambda pid: ["leaf", "middle", "base"])
     dot = viz.export_dot_format("leaf", load_func)
     
-    assert "digraph AegisGraph {" in dot
+    assert "digraph VigilantGraph {" in dot
     assert 'node [shape=box, style=filled, fillcolor=lightblue];' in dot
     assert '"leaf" -> "middle";' in dot
     assert '"middle" -> "base";' in dot

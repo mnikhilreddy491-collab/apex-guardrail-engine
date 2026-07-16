@@ -1,7 +1,7 @@
 # Comprehensive Unit Tests for Policy compiler
 import pytest
-from aegis_guardrail_engine.core.exceptions import PolicyError
-from aegis_guardrail_engine.core.compiler import PolicyCompiler
+from vigilant_policy_engine.core.exceptions import PolicyError
+from vigilant_policy_engine.core.compiler import PolicyCompiler
 
 def test_validate_syntax_valid():
     compiler = PolicyCompiler()

@@ -1,14 +1,14 @@
-# Aegis Guardrail & Compliance Engine
+# Vigilant Security Posture Management & Compliance Engine
 
-Aegis is a next-generation security posture management and configuration auditing policy graph engine. It models access control rules, interpolates vault/env secrets, linearizes inheritance using a C3 Method Resolution Order (MRO) algorithm, and audits system configurations across cloud environments, containers, databases, and CI/CD pipelines.
+Vigilant Policy Engine is an enterprise-grade hierarchical policy reconciliation and configuration auditing graph engine. It allows platform engineers and security teams to construct inheritance-based access controls, unseal configuration secrets, compile and validate policy declarations, and perform comprehensive compliance scans.
 
 ## Features
-- **Hierarchical Inheritance**: Linearizes complex multi-inheritance policy groups with C3 MRO and customizable tie-breakers.
-- **Lexical Scoping**: Resolves and interpolates templated secrets with recursion limit checks, cycle verification, and loop-parent scope tracking.
-- **Specific Wildcard Matching**: Evaluates hierarchical string paths matching wildcard rules with specific prioritization logic.
-- **25 Compliance Plugins**: Pre-built security audits for AWS, GCP, Azure, Kubernetes RBAC, Docker, Jenkins, Slack, Nginx, PostgreSQL, Snowflake Data Masking, Terraform Security Groups, and more.
-- **Visualization Layouts**: Formats the policy graph structure into Cytoscape.js, Graphviz DOT, and ASCII tree layouts.
-- **Concurrent Engine**: Validates resources using parallel workers.
+- **Hierarchical Policy Reconciliation**: Linearizes multi-inheritance chains using an extended C3 MRO (Method Resolution Order) compiler with customizable tie-breakers (policy weights and lexicographical fallbacks).
+- **Lexical Secret Interpolation**: Parses templates with thread-safe LRU caching, loops with outer parent tracking (`loop.parent`), base64 filters, regex filters (`regex_replace`), and JSON queries (`json_query`).
+- **Specificity-based Segment Matcher**: Evaluates dotted RBAC scopes matching globs, exact paths, variable extraction, and negation patterns.
+- **26 Compliance Plugins**: Real non-stub auditing logic for AWS IAM, GCP IAM, Azure RBAC, Kubernetes, Docker, Cloudflare, Slack, Okta, Jenkins, MySQL, Postgres, Auth0, Datadog, Snowflake, Terraform security groups, and self-hosted GitHub runners.
+- **Multi-threaded Auditing Engine**: Concurrent worker pools to perform massive scale validations.
+- **Visualizer Layouts**: Visualizes inheritance topology in DOT, Cytoscape JSON, and ASCII structures.
 
 ## Installation
 ```bash
@@ -16,11 +16,17 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-## CLI Usage
+## Running Tests
+To verify all 300+ unit, integration, and fuzz test cases:
 ```bash
-# Reconcile a service policy group
-aegis reconcile --dir examples/ --policy production_app
+pytest --cov=src
+```
 
-# Audit config files using standard compliance plugins
-aegis audit --plugin aws_iam --file iam_policy.json
+## CLI Reference
+```bash
+# Evaluate access rules
+vigilant check-access --dir examples/ --policy production_app --resource database.write
+
+# Run security posture audits on config JSONs
+vigilant audit --plugin aws_iam --file aws_iam_policy.json
 ```

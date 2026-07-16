@@ -5,13 +5,13 @@ import threading
 import json
 import os
 import pytest
-from aegis_guardrail_engine.core.exceptions import PolicyError, CycleError, ResolutionError
-from aegis_guardrail_engine.core.reconciler import PolicyReconciler
-from aegis_guardrail_engine.core.matcher import (
+from vigilant_policy_engine.core.exceptions import PolicyError, CycleError, ResolutionError
+from vigilant_policy_engine.core.reconciler import PolicyReconciler
+from vigilant_policy_engine.core.matcher import (
     split_pattern_by_dot, get_segment_info, match_pattern, compute_specificity
 )
-from aegis_guardrail_engine.core.template import Scope, parse_template, render_nodes
-from aegis_guardrail_engine.core.linearizer import get_mro
+from vigilant_policy_engine.core.template import Scope, parse_template, render_nodes
+from vigilant_policy_engine.core.linearizer import get_mro
 
 def random_string(length=8):
     """Helper to generate random alpha-numeric strings."""
