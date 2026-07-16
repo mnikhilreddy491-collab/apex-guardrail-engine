@@ -1,6 +1,6 @@
 # Unit Tests for MySQL Grants policy validation plugin
 import pytest
-from vigilant_policy_engine.plugins.mysql_grants import MySqlGrantsPolicyPlugin
+from ironclad_guardrails.plugins.mysql_grants import MySqlGrantsPolicyPlugin
 
 def test_mysql_grants_properties():
     plugin = MySqlGrantsPolicyPlugin()

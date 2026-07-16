@@ -1,6 +1,6 @@
-# Vigilant Security Posture Management & Compliance Engine
+# Ironclad Security Posture Management & Compliance Engine
 
-Vigilant Policy Engine is an enterprise-grade hierarchical policy reconciliation and configuration auditing graph engine. It allows platform engineers and security teams to construct inheritance-based access controls, unseal configuration secrets, compile and validate policy declarations, and perform comprehensive compliance scans.
+Ironclad Guardrails is an enterprise-grade hierarchical policy reconciliation and configuration auditing graph engine. It allows platform engineers and security teams to construct inheritance-based access controls, unseal configuration secrets, compile and validate policy declarations, and perform comprehensive compliance scans.
 
 ## Features
 - **Hierarchical Policy Reconciliation**: Linearizes multi-inheritance chains using an extended C3 MRO (Method Resolution Order) compiler with customizable tie-breakers (policy weights and lexicographical fallbacks).
@@ -17,7 +17,7 @@ pip install -e .
 ```
 
 ## Running Tests
-To verify all 300+ unit, integration, and fuzz test cases:
+To verify all 305+ unit, integration, and fuzz test cases:
 ```bash
 pytest --cov=src
 ```
@@ -25,8 +25,8 @@ pytest --cov=src
 ## CLI Reference
 ```bash
 # Evaluate access rules
-vigilant check-access --dir examples/ --policy production_app --resource database.write
+ironclad check-access --dir examples/ --policy production_app --resource database.write
 
 # Run security posture audits on config JSONs
-vigilant audit --plugin aws_iam --file aws_iam_policy.json
+ironclad audit --plugin aws_iam --file aws_iam_policy.json
 ```

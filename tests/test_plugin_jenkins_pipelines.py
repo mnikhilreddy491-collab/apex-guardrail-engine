@@ -1,6 +1,6 @@
 # Unit Tests for Jenkins Pipelines policy validation plugin
 import pytest
-from vigilant_policy_engine.plugins.jenkins_pipelines import JenkinsPipelinesPolicyPlugin
+from ironclad_guardrails.plugins.jenkins_pipelines import JenkinsPipelinesPolicyPlugin
 
 def test_jenkins_pipelines_properties():
     plugin = JenkinsPipelinesPolicyPlugin()

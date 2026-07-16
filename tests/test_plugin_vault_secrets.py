@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for HashiCorp Vault capabilities plugin
 import pytest
-from vigilant_policy_engine.plugins.vault_secrets import VaultSecretsPolicyPlugin
+from ironclad_guardrails.plugins.vault_secrets import VaultSecretsPolicyPlugin
 
 def test_vault_secrets_properties():
     plugin = VaultSecretsPolicyPlugin()

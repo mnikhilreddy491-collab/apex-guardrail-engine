@@ -1,6 +1,6 @@
 # Unit Tests for Azure RBAC policy validation plugin
 import pytest
-from vigilant_policy_engine.plugins.azure_rbac import AzureRbacPolicyPlugin
+from ironclad_guardrails.plugins.azure_rbac import AzureRbacPolicyPlugin
 
 def test_azure_rbac_properties():
     plugin = AzureRbacPolicyPlugin()

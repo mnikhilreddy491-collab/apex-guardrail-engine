@@ -1,5 +1,5 @@
 import pytest
-from vigilant_policy_engine.plugins.aws_kms_rotation import AwsKmsRotationPlugin
+from ironclad_guardrails.plugins.aws_kms_rotation import AwsKmsRotationPlugin
 
 def test_aws_kms_rotation_compliance():
     plugin = AwsKmsRotationPlugin()

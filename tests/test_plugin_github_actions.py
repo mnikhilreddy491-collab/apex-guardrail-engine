@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for GitHub Actions workflow security plugin
 import pytest
-from vigilant_policy_engine.plugins.github_actions import GithubActionsPolicyPlugin
+from ironclad_guardrails.plugins.github_actions import GithubActionsPolicyPlugin
 
 def test_github_actions_properties():
     plugin = GithubActionsPolicyPlugin()

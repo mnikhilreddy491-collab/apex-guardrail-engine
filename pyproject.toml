@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vigilant-policy-engine"
+name = "ironclad-guardrails"
 version = "1.0.0"
-description = "Vigilant Security Posture Management and Configuration Auditing Engine"
+description = "Ironclad Security Posture Management and Configuration Auditing Engine"
 readme = "README.md"
 authors = [{ name = "M Nikhil Reddy", email = "mnikhilreddy491-collab@users.noreply.github.com" }]
 classifiers = [
@@ -24,7 +24,7 @@ dev = [
 ]
 
 [project.scripts]
-vigilant = "vigilant_policy_engine.cli:main"
+ironclad = "ironclad_guardrails.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

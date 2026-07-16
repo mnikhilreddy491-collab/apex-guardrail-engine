@@ -1,1 +1,0 @@
-# Vigilant compliance plugins package

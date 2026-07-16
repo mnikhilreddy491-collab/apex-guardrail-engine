@@ -1,6 +1,6 @@
 # Unit Tests for Auth0 Rules policy validation plugin
 import pytest
-from vigilant_policy_engine.plugins.auth0_rules import Auth0RulesPolicyPlugin
+from ironclad_guardrails.plugins.auth0_rules import Auth0RulesPolicyPlugin
 
 def test_auth0_rules_properties():
     plugin = Auth0RulesPolicyPlugin()

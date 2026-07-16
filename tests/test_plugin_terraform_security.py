@@ -1,5 +1,5 @@
 import pytest
-from vigilant_policy_engine.plugins.terraform_security import TerraformSecurityPlugin
+from ironclad_guardrails.plugins.terraform_security import TerraformSecurityPlugin
 
 def test_terraform_security_compliance():
     plugin = TerraformSecurityPlugin()

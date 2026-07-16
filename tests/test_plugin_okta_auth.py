@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for Okta Auth configuration plugin
 import pytest
-from vigilant_policy_engine.plugins.okta_auth import OktaAuthPolicyPlugin
+from ironclad_guardrails.plugins.okta_auth import OktaAuthPolicyPlugin
 
 def test_okta_auth_properties():
     plugin = OktaAuthPolicyPlugin()

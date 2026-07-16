@@ -1,6 +1,6 @@
 # Unit Tests for Keycloak Client policy validation plugin
 import pytest
-from vigilant_policy_engine.plugins.keycloak_client import KeycloakClientPolicyPlugin
+from ironclad_guardrails.plugins.keycloak_client import KeycloakClientPolicyPlugin
 
 def test_keycloak_client_properties():
     plugin = KeycloakClientPolicyPlugin()

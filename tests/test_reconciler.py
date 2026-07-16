@@ -1,8 +1,8 @@
 # Comprehensive Unit Tests for reconciler core engine
 import json
 import pytest
-from vigilant_policy_engine.core.exceptions import ResolutionError, SecretCycleError, DepthError, PolicyError
-from vigilant_policy_engine.core.reconciler import PolicyReconciler
+from ironclad_guardrails.core.exceptions import ResolutionError, SecretCycleError, DepthError, PolicyError
+from ironclad_guardrails.core.reconciler import PolicyReconciler
 
 def test_load_policy_not_found(mock_policies_dir):
     reconciler = PolicyReconciler(mock_policies_dir)

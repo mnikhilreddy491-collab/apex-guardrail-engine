@@ -1,5 +1,5 @@
 import pytest
-from vigilant_policy_engine.plugins.snowflake_policies import SnowflakePoliciesPlugin
+from ironclad_guardrails.plugins.snowflake_policies import SnowflakePoliciesPlugin
 
 def test_snowflake_policies_compliance():
     plugin = SnowflakePoliciesPlugin()
