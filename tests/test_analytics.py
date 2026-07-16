@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for ComplianceAnalytics scoring engine
 import pytest
-from ironclad_guardrails.core.analytics import ComplianceAnalytics
+from fortress_policy_guardrails.core.analytics import ComplianceAnalytics
 
 def test_compute_policy_density():
     analytics = ComplianceAnalytics()

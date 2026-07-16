@@ -1,6 +1,6 @@
 # Unit Tests for Istio Authorization policy validation plugin
 import pytest
-from ironclad_guardrails.plugins.istio_authorization import IstioAuthorizationPolicyPlugin
+from fortress_policy_guardrails.plugins.istio_authorization import IstioAuthorizationPolicyPlugin
 
 def test_istio_auth_properties():
     plugin = IstioAuthorizationPolicyPlugin()

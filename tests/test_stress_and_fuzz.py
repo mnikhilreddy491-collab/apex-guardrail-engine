@@ -5,13 +5,13 @@ import threading
 import json
 import os
 import pytest
-from ironclad_guardrails.core.exceptions import PolicyError, CycleError, ResolutionError
-from ironclad_guardrails.core.reconciler import PolicyReconciler
-from ironclad_guardrails.core.matcher import (
+from fortress_policy_guardrails.core.exceptions import PolicyError, CycleError, ResolutionError
+from fortress_policy_guardrails.core.reconciler import PolicyReconciler
+from fortress_policy_guardrails.core.matcher import (
     split_pattern_by_dot, get_segment_info, match_pattern, compute_specificity
 )
-from ironclad_guardrails.core.template import Scope, parse_template, render_nodes
-from ironclad_guardrails.core.linearizer import get_mro
+from fortress_policy_guardrails.core.template import Scope, parse_template, render_nodes
+from fortress_policy_guardrails.core.linearizer import get_mro
 
 def random_string(length=8):
     """Helper to generate random alpha-numeric strings."""

@@ -1,5 +1,5 @@
 import pytest
-from ironclad_guardrails.plugins.snowflake_policies import SnowflakePoliciesPlugin
+from fortress_policy_guardrails.plugins.snowflake_policies import SnowflakePoliciesPlugin
 
 def test_snowflake_policies_compliance():
     plugin = SnowflakePoliciesPlugin()

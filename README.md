@@ -1,6 +1,6 @@
-# Ironclad Security Posture Management & Compliance Engine
+# Fortress Security Posture Management & Compliance Engine
 
-Ironclad Guardrails is an enterprise-grade hierarchical policy reconciliation and configuration auditing graph engine. It allows platform engineers and security teams to construct inheritance-based access controls, unseal configuration secrets, compile and validate policy declarations, and perform comprehensive compliance scans.
+Fortress Policy Guardrails is an enterprise-grade hierarchical policy reconciliation and configuration auditing graph engine. It allows platform engineers and security teams to construct inheritance-based access controls, unseal configuration secrets, compile and validate policy declarations, and perform comprehensive compliance scans.
 
 ## Features
 - **Hierarchical Policy Reconciliation**: Linearizes multi-inheritance chains using an extended C3 MRO (Method Resolution Order) compiler with customizable tie-breakers (policy weights and lexicographical fallbacks).
@@ -25,8 +25,8 @@ pytest --cov=src
 ## CLI Reference
 ```bash
 # Evaluate access rules
-ironclad check-access --dir examples/ --policy production_app --resource database.write
+fortress check-access --dir examples/ --policy production_app --resource database.write
 
 # Run security posture audits on config JSONs
-ironclad audit --plugin aws_iam --file aws_iam_policy.json
+fortress audit --plugin aws_iam --file aws_iam_policy.json
 ```

@@ -1,5 +1,5 @@
 import pytest
-from ironclad_guardrails.plugins.terraform_security import TerraformSecurityPlugin
+from fortress_policy_guardrails.plugins.terraform_security import TerraformSecurityPlugin
 
 def test_terraform_security_compliance():
     plugin = TerraformSecurityPlugin()

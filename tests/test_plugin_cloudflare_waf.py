@@ -1,6 +1,6 @@
 # Unit Tests for Cloudflare WAF policy validation plugin
 import pytest
-from ironclad_guardrails.plugins.cloudflare_waf import CloudflareWafPolicyPlugin
+from fortress_policy_guardrails.plugins.cloudflare_waf import CloudflareWafPolicyPlugin
 
 def test_cloudflare_waf_properties():
     plugin = CloudflareWafPolicyPlugin()

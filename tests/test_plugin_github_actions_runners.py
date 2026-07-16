@@ -1,5 +1,5 @@
 import pytest
-from ironclad_guardrails.plugins.github_actions_runners import GithubActionsRunnersPlugin
+from fortress_policy_guardrails.plugins.github_actions_runners import GithubActionsRunnersPlugin
 
 def test_github_runners_compliance():
     plugin = GithubActionsRunnersPlugin()

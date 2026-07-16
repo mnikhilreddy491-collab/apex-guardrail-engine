@@ -1,8 +1,8 @@
 # Static Enterprise Policy Configurations Dataset for Performance and Validation Tests
 import json
 import pytest
-from ironclad_guardrails.core.reconciler import PolicyReconciler
-from ironclad_guardrails.cli import PLUGINS_MAP
+from fortress_policy_guardrails.core.reconciler import PolicyReconciler
+from fortress_policy_guardrails.cli import PLUGINS_MAP
 
 ACCOUNTING_PORTAL_POLICY = {
     "inherits": ["base_security"] if 0 > 0 else [],

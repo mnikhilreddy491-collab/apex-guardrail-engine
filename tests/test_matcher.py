@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for Policy resource segment matcher
 import pytest
-from ironclad_guardrails.core.matcher import (
+from fortress_policy_guardrails.core.matcher import (
     split_pattern_by_dot, get_segment_info, match_pattern, compute_specificity
 )
 
