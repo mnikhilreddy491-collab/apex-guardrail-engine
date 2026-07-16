@@ -1,7 +1,7 @@
 # Comprehensive Unit Tests for PolicyWorker simulations
 import pytest
-from fortress_policy_guardrails.core.reconciler import PolicyReconciler
-from fortress_policy_guardrails.core.worker import PolicyWorker
+from citadel_compliance_engine.core.reconciler import PolicyReconciler
+from citadel_compliance_engine.core.worker import PolicyWorker
 
 def test_worker_initialization(mock_policies_dir):
     reconciler = PolicyReconciler(mock_policies_dir)

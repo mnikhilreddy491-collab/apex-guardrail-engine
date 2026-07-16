@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fortress-policy-guardrails"
+name = "citadel-compliance"
 version = "1.0.0"
-description = "Fortress Security Posture Management and Configuration Auditing Engine"
+description = "Citadel Security Posture Management and Configuration Auditing Engine"
 readme = "README.md"
 authors = [{ name = "M Nikhil Reddy", email = "mnikhilreddy491-collab@users.noreply.github.com" }]
 classifiers = [
@@ -24,7 +24,7 @@ dev = [
 ]
 
 [project.scripts]
-fortress = "fortress_policy_guardrails.cli:main"
+citadel = "citadel_compliance_engine.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

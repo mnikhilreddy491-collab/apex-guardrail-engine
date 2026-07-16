@@ -5,13 +5,13 @@ import threading
 import json
 import os
 import pytest
-from fortress_policy_guardrails.core.exceptions import PolicyError, CycleError, ResolutionError
-from fortress_policy_guardrails.core.reconciler import PolicyReconciler
-from fortress_policy_guardrails.core.matcher import (
+from citadel_compliance_engine.core.exceptions import PolicyError, CycleError, ResolutionError
+from citadel_compliance_engine.core.reconciler import PolicyReconciler
+from citadel_compliance_engine.core.matcher import (
     split_pattern_by_dot, get_segment_info, match_pattern, compute_specificity
 )
-from fortress_policy_guardrails.core.template import Scope, parse_template, render_nodes
-from fortress_policy_guardrails.core.linearizer import get_mro
+from citadel_compliance_engine.core.template import Scope, parse_template, render_nodes
+from citadel_compliance_engine.core.linearizer import get_mro
 
 def random_string(length=8):
     """Helper to generate random alpha-numeric strings."""

@@ -1,5 +1,5 @@
 import pytest
-from fortress_policy_guardrails.plugins.terraform_security import TerraformSecurityPlugin
+from citadel_compliance_engine.plugins.terraform_security import TerraformSecurityPlugin
 
 def test_terraform_security_compliance():
     plugin = TerraformSecurityPlugin()

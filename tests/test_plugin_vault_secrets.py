@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for HashiCorp Vault capabilities plugin
 import pytest
-from fortress_policy_guardrails.plugins.vault_secrets import VaultSecretsPolicyPlugin
+from citadel_compliance_engine.plugins.vault_secrets import VaultSecretsPolicyPlugin
 
 def test_vault_secrets_properties():
     plugin = VaultSecretsPolicyPlugin()

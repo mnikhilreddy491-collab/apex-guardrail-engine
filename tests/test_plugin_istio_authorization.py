@@ -1,6 +1,6 @@
 # Unit Tests for Istio Authorization policy validation plugin
 import pytest
-from fortress_policy_guardrails.plugins.istio_authorization import IstioAuthorizationPolicyPlugin
+from citadel_compliance_engine.plugins.istio_authorization import IstioAuthorizationPolicyPlugin
 
 def test_istio_auth_properties():
     plugin = IstioAuthorizationPolicyPlugin()

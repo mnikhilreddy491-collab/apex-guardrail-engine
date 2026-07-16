@@ -1,7 +1,7 @@
 # Comprehensive Unit Tests for Policy compiler
 import pytest
-from fortress_policy_guardrails.core.exceptions import PolicyError
-from fortress_policy_guardrails.core.compiler import PolicyCompiler
+from citadel_compliance_engine.core.exceptions import PolicyError
+from citadel_compliance_engine.core.compiler import PolicyCompiler
 
 def test_validate_syntax_valid():
     compiler = PolicyCompiler()

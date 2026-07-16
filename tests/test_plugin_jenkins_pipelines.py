@@ -1,6 +1,6 @@
 # Unit Tests for Jenkins Pipelines policy validation plugin
 import pytest
-from fortress_policy_guardrails.plugins.jenkins_pipelines import JenkinsPipelinesPolicyPlugin
+from citadel_compliance_engine.plugins.jenkins_pipelines import JenkinsPipelinesPolicyPlugin
 
 def test_jenkins_pipelines_properties():
     plugin = JenkinsPipelinesPolicyPlugin()
