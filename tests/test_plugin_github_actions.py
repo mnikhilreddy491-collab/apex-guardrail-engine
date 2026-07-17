@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for GitHub Actions workflow security plugin
 import pytest
-from citadel_compliance_engine.plugins.github_actions import GithubActionsPolicyPlugin
+from sentry_guardrail_engine.plugins.github_actions import GithubActionsPolicyPlugin
 
 def test_github_actions_properties():
     plugin = GithubActionsPolicyPlugin()

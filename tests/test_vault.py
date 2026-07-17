@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for SecureVault cryptographic cache and master key rotations
 import pytest
-from citadel_compliance_engine.core.vault import SecureVault
+from sentry_guardrail_engine.core.vault import SecureVault
 
 def test_vault_initialization():
     vault = SecureVault()

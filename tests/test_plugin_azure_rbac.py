@@ -1,6 +1,6 @@
 # Unit Tests for Azure RBAC policy validation plugin
 import pytest
-from citadel_compliance_engine.plugins.azure_rbac import AzureRbacPolicyPlugin
+from sentry_guardrail_engine.plugins.azure_rbac import AzureRbacPolicyPlugin
 
 def test_azure_rbac_properties():
     plugin = AzureRbacPolicyPlugin()

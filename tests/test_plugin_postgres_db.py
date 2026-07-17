@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for PostgreSQL Database Security plugin
 import pytest
-from citadel_compliance_engine.plugins.postgres_db import PostgresDbPolicyPlugin
+from sentry_guardrail_engine.plugins.postgres_db import PostgresDbPolicyPlugin
 
 def test_postgres_db_properties():
     plugin = PostgresDbPolicyPlugin()

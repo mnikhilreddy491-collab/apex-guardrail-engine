@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for NGINX Ingress annotations plugin
 import pytest
-from citadel_compliance_engine.plugins.nginx_ingress import NginxIngressPolicyPlugin
+from sentry_guardrail_engine.plugins.nginx_ingress import NginxIngressPolicyPlugin
 
 def test_nginx_ingress_properties():
     plugin = NginxIngressPolicyPlugin()

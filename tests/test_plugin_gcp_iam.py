@@ -1,6 +1,6 @@
 # Unit Tests for GCP IAM policy validation plugin
 import pytest
-from citadel_compliance_engine.plugins.gcp_iam import GcpIamPolicyPlugin
+from sentry_guardrail_engine.plugins.gcp_iam import GcpIamPolicyPlugin
 
 def test_gcp_iam_plugin_properties():
     plugin = GcpIamPolicyPlugin()

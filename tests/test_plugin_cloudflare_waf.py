@@ -1,6 +1,6 @@
 # Unit Tests for Cloudflare WAF policy validation plugin
 import pytest
-from citadel_compliance_engine.plugins.cloudflare_waf import CloudflareWafPolicyPlugin
+from sentry_guardrail_engine.plugins.cloudflare_waf import CloudflareWafPolicyPlugin
 
 def test_cloudflare_waf_properties():
     plugin = CloudflareWafPolicyPlugin()

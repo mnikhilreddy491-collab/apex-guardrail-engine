@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for Slack webhook configuration plugin
 import pytest
-from citadel_compliance_engine.plugins.slack_notify import SlackNotifyPolicyPlugin
+from sentry_guardrail_engine.plugins.slack_notify import SlackNotifyPolicyPlugin
 
 def test_slack_notify_properties():
     plugin = SlackNotifyPolicyPlugin()

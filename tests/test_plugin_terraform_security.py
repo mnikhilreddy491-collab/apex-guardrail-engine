@@ -1,5 +1,5 @@
 import pytest
-from citadel_compliance_engine.plugins.terraform_security import TerraformSecurityPlugin
+from sentry_guardrail_engine.plugins.terraform_security import TerraformSecurityPlugin
 
 def test_terraform_security_compliance():
     plugin = TerraformSecurityPlugin()

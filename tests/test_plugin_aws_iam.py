@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for AWS IAM policy validation plugin
 import pytest
-from citadel_compliance_engine.plugins.aws_iam import AwsIamPolicyPlugin
+from sentry_guardrail_engine.plugins.aws_iam import AwsIamPolicyPlugin
 
 def test_aws_iam_plugin_properties():
     plugin = AwsIamPolicyPlugin()

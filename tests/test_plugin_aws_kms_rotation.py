@@ -1,5 +1,5 @@
 import pytest
-from citadel_compliance_engine.plugins.aws_kms_rotation import AwsKmsRotationPlugin
+from sentry_guardrail_engine.plugins.aws_kms_rotation import AwsKmsRotationPlugin
 
 def test_aws_kms_rotation_compliance():
     plugin = AwsKmsRotationPlugin()

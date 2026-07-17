@@ -1,8 +1,8 @@
 # Static Enterprise Policy Configurations Dataset for Performance and Validation Tests
 import json
 import pytest
-from citadel_compliance_engine.core.reconciler import PolicyReconciler
-from citadel_compliance_engine.cli import PLUGINS_MAP
+from sentry_guardrail_engine.core.reconciler import PolicyReconciler
+from sentry_guardrail_engine.cli import PLUGINS_MAP
 
 ACCOUNTING_PORTAL_POLICY = {
     "inherits": ["base_security"] if 0 > 0 else [],

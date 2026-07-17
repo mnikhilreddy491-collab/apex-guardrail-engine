@@ -1,6 +1,6 @@
-# Citadel Security Posture Management & Compliance Engine
+# Sentry Security Posture Management & Compliance Engine
 
-Citadel Compliance is an enterprise-grade hierarchical policy reconciliation and configuration auditing graph engine. It allows platform engineers and security teams to construct inheritance-based access controls, unseal configuration secrets, compile and validate policy declarations, and perform comprehensive compliance scans.
+Sentry Guardrail Engine is an enterprise-grade hierarchical policy reconciliation and configuration auditing graph engine. It allows platform engineers and security teams to construct inheritance-based access controls, unseal configuration secrets, compile and validate policy declarations, and perform comprehensive compliance scans.
 
 ## Features
 - **Hierarchical Policy Reconciliation**: Linearizes multi-inheritance chains using an extended C3 MRO (Method Resolution Order) compiler with customizable tie-breakers (policy weights and lexicographical fallbacks).
@@ -25,8 +25,8 @@ pytest --cov=src
 ## CLI Reference
 ```bash
 # Evaluate access rules
-citadel check-access --dir examples/ --policy production_app --resource database.write
+sentryge check-access --dir examples/ --policy production_app --resource database.write
 
 # Run security posture audits on config JSONs
-citadel audit --plugin aws_iam --file aws_iam_policy.json
+sentryge audit --plugin aws_iam --file aws_iam_policy.json
 ```
