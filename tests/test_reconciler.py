@@ -1,8 +1,8 @@
 # Comprehensive Unit Tests for reconciler core engine
 import json
 import pytest
-from valiant_policy_shield.core.exceptions import ResolutionError, SecretCycleError, DepthError, PolicyError
-from valiant_policy_shield.core.reconciler import PolicyReconciler
+from cerberus_guardrail_engine.core.exceptions import ResolutionError, SecretCycleError, DepthError, PolicyError
+from cerberus_guardrail_engine.core.reconciler import PolicyReconciler
 
 def test_load_policy_not_found(mock_policies_dir):
     reconciler = PolicyReconciler(mock_policies_dir)

@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "valiant-policy-shield"
+name = "cerberus-guardrail-engine"
 version = "1.0.0"
-description = "Valiant Security Posture Management and Configuration Auditing Engine"
+description = "Cerberus Security Posture Management and Configuration Auditing Engine"
 readme = "README.md"
 authors = [{ name = "M Nikhil Reddy", email = "mnikhilreddy491-collab@users.noreply.github.com" }]
 classifiers = [
@@ -24,7 +24,7 @@ dev = [
 ]
 
 [project.scripts]
-valiant = "valiant_policy_shield.cli:main"
+cerberus = "cerberus_guardrail_engine.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

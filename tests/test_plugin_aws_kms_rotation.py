@@ -1,5 +1,5 @@
 import pytest
-from valiant_policy_shield.plugins.aws_kms_rotation import AwsKmsRotationPlugin
+from cerberus_guardrail_engine.plugins.aws_kms_rotation import AwsKmsRotationPlugin
 
 def test_aws_kms_rotation_compliance():
     plugin = AwsKmsRotationPlugin()

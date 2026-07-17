@@ -1,6 +1,6 @@
 # Unit Tests for Docker Security compliance plugin
 import pytest
-from valiant_policy_shield.plugins.docker_security import DockerSecurityPolicyPlugin
+from cerberus_guardrail_engine.plugins.docker_security import DockerSecurityPolicyPlugin
 
 def test_docker_security_properties():
     plugin = DockerSecurityPolicyPlugin()

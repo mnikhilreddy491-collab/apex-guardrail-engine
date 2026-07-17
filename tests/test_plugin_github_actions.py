@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for GitHub Actions workflow security plugin
 import pytest
-from valiant_policy_shield.plugins.github_actions import GithubActionsPolicyPlugin
+from cerberus_guardrail_engine.plugins.github_actions import GithubActionsPolicyPlugin
 
 def test_github_actions_properties():
     plugin = GithubActionsPolicyPlugin()

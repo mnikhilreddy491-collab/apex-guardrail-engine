@@ -1,6 +1,6 @@
 # Unit Tests for Jenkins Pipelines policy validation plugin
 import pytest
-from valiant_policy_shield.plugins.jenkins_pipelines import JenkinsPipelinesPolicyPlugin
+from cerberus_guardrail_engine.plugins.jenkins_pipelines import JenkinsPipelinesPolicyPlugin
 
 def test_jenkins_pipelines_properties():
     plugin = JenkinsPipelinesPolicyPlugin()

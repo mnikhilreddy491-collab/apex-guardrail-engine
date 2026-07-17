@@ -1,1 +1,0 @@
-# Valiant compliance plugins package
