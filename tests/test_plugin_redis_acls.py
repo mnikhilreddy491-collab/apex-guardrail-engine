@@ -1,6 +1,6 @@
 # Unit Tests for Redis ACLs policy validation plugin
 import pytest
-from sentry_guardrail_engine.plugins.redis_acls import RedisAclsPolicyPlugin
+from valiant_policy_shield.plugins.redis_acls import RedisAclsPolicyPlugin
 
 def test_redis_acls_properties():
     plugin = RedisAclsPolicyPlugin()

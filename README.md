@@ -1,6 +1,6 @@
-# Sentry Security Posture Management & Compliance Engine
+# Valiant Security Posture Management & Compliance Engine
 
-Sentry Guardrail Engine is an enterprise-grade hierarchical policy reconciliation and configuration auditing graph engine. It allows platform engineers and security teams to construct inheritance-based access controls, unseal configuration secrets, compile and validate policy declarations, and perform comprehensive compliance scans.
+Valiant Policy Shield is an enterprise-grade hierarchical policy reconciliation and configuration auditing graph engine. It allows platform engineers and security teams to construct inheritance-based access controls, unseal configuration secrets, compile and validate policy declarations, and perform comprehensive compliance scans.
 
 ## Features
 - **Hierarchical Policy Reconciliation**: Linearizes multi-inheritance chains using an extended C3 MRO (Method Resolution Order) compiler with customizable tie-breakers (policy weights and lexicographical fallbacks).
@@ -25,8 +25,8 @@ pytest --cov=src
 ## CLI Reference
 ```bash
 # Evaluate access rules
-sentryge check-access --dir examples/ --policy production_app --resource database.write
+valiant check-access --dir examples/ --policy production_app --resource database.write
 
 # Run security posture audits on config JSONs
-sentryge audit --plugin aws_iam --file aws_iam_policy.json
+valiant audit --plugin aws_iam --file aws_iam_policy.json
 ```

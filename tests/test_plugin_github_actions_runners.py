@@ -1,5 +1,5 @@
 import pytest
-from sentry_guardrail_engine.plugins.github_actions_runners import GithubActionsRunnersPlugin
+from valiant_policy_shield.plugins.github_actions_runners import GithubActionsRunnersPlugin
 
 def test_github_runners_compliance():
     plugin = GithubActionsRunnersPlugin()

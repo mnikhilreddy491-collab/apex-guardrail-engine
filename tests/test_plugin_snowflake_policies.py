@@ -1,5 +1,5 @@
 import pytest
-from sentry_guardrail_engine.plugins.snowflake_policies import SnowflakePoliciesPlugin
+from valiant_policy_shield.plugins.snowflake_policies import SnowflakePoliciesPlugin
 
 def test_snowflake_policies_compliance():
     plugin = SnowflakePoliciesPlugin()

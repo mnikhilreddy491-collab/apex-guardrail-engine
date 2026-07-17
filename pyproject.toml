@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sentry-guardrail-engine"
+name = "valiant-policy-shield"
 version = "1.0.0"
-description = "Sentry Security Posture Management and Configuration Auditing Engine"
+description = "Valiant Security Posture Management and Configuration Auditing Engine"
 readme = "README.md"
 authors = [{ name = "M Nikhil Reddy", email = "mnikhilreddy491-collab@users.noreply.github.com" }]
 classifiers = [
@@ -24,7 +24,7 @@ dev = [
 ]
 
 [project.scripts]
-sentryge = "sentry_guardrail_engine.cli:main"
+valiant = "valiant_policy_shield.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

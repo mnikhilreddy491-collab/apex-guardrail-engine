@@ -1,5 +1,5 @@
 import pytest
-from sentry_guardrail_engine.plugins.terraform_security import TerraformSecurityPlugin
+from valiant_policy_shield.plugins.terraform_security import TerraformSecurityPlugin
 
 def test_terraform_security_compliance():
     plugin = TerraformSecurityPlugin()

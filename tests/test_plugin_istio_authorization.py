@@ -1,6 +1,6 @@
 # Unit Tests for Istio Authorization policy validation plugin
 import pytest
-from sentry_guardrail_engine.plugins.istio_authorization import IstioAuthorizationPolicyPlugin
+from valiant_policy_shield.plugins.istio_authorization import IstioAuthorizationPolicyPlugin
 
 def test_istio_auth_properties():
     plugin = IstioAuthorizationPolicyPlugin()

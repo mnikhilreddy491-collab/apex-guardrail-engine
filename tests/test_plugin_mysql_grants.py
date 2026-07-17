@@ -1,6 +1,6 @@
 # Unit Tests for MySQL Grants policy validation plugin
 import pytest
-from sentry_guardrail_engine.plugins.mysql_grants import MySqlGrantsPolicyPlugin
+from valiant_policy_shield.plugins.mysql_grants import MySqlGrantsPolicyPlugin
 
 def test_mysql_grants_properties():
     plugin = MySqlGrantsPolicyPlugin()
