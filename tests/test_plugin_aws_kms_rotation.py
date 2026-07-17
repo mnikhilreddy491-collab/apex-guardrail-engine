@@ -1,5 +1,5 @@
 import pytest
-from cerberus_guardrail_engine.plugins.aws_kms_rotation import AwsKmsRotationPlugin
+from apex_guardrail_engine.plugins.aws_kms_rotation import AwsKmsRotationPlugin
 
 def test_aws_kms_rotation_compliance():
     plugin = AwsKmsRotationPlugin()

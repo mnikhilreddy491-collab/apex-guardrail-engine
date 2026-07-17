@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for SecureVault cryptographic cache and master key rotations
 import pytest
-from cerberus_guardrail_engine.core.vault import SecureVault
+from apex_guardrail_engine.core.vault import SecureVault
 
 def test_vault_initialization():
     vault = SecureVault()

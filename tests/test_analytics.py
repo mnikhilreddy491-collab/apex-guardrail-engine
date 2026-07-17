@@ -1,6 +1,6 @@
 # Comprehensive Unit Tests for ComplianceAnalytics scoring engine
 import pytest
-from cerberus_guardrail_engine.core.analytics import ComplianceAnalytics
+from apex_guardrail_engine.core.analytics import ComplianceAnalytics
 
 def test_compute_policy_density():
     analytics = ComplianceAnalytics()

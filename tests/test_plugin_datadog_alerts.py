@@ -1,6 +1,6 @@
 # Unit Tests for Datadog Alerts policy validation plugin
 import pytest
-from cerberus_guardrail_engine.plugins.datadog_alerts import DatadogAlertsPolicyPlugin
+from apex_guardrail_engine.plugins.datadog_alerts import DatadogAlertsPolicyPlugin
 
 def test_datadog_alerts_properties():
     plugin = DatadogAlertsPolicyPlugin()

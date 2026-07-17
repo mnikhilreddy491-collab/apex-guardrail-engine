@@ -1,6 +1,6 @@
 # Unit Tests for Azure RBAC policy validation plugin
 import pytest
-from cerberus_guardrail_engine.plugins.azure_rbac import AzureRbacPolicyPlugin
+from apex_guardrail_engine.plugins.azure_rbac import AzureRbacPolicyPlugin
 
 def test_azure_rbac_properties():
     plugin = AzureRbacPolicyPlugin()

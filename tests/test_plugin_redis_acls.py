@@ -1,6 +1,6 @@
 # Unit Tests for Redis ACLs policy validation plugin
 import pytest
-from cerberus_guardrail_engine.plugins.redis_acls import RedisAclsPolicyPlugin
+from apex_guardrail_engine.plugins.redis_acls import RedisAclsPolicyPlugin
 
 def test_redis_acls_properties():
     plugin = RedisAclsPolicyPlugin()

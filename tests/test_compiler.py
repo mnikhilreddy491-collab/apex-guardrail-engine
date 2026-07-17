@@ -1,7 +1,7 @@
 # Comprehensive Unit Tests for Policy compiler
 import pytest
-from cerberus_guardrail_engine.core.exceptions import PolicyError
-from cerberus_guardrail_engine.core.compiler import PolicyCompiler
+from apex_guardrail_engine.core.exceptions import PolicyError
+from apex_guardrail_engine.core.compiler import PolicyCompiler
 
 def test_validate_syntax_valid():
     compiler = PolicyCompiler()

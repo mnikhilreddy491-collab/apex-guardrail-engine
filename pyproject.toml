@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cerberus-guardrail-engine"
+name = "apex-guardrail-engine"
 version = "1.0.0"
-description = "Cerberus Security Posture Management and Configuration Auditing Engine"
+description = "Apex Security Posture Management and Configuration Auditing Engine"
 readme = "README.md"
 authors = [{ name = "M Nikhil Reddy", email = "mnikhilreddy491-collab@users.noreply.github.com" }]
 classifiers = [
@@ -24,7 +24,7 @@ dev = [
 ]
 
 [project.scripts]
-cerberus = "cerberus_guardrail_engine.cli:main"
+apex = "apex_guardrail_engine.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
